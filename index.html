@@ -1209,7 +1209,7 @@ const missPhrases = [
             if (playPromise && typeof playPromise.then === 'function') {
                 playPromise.then(() => {
                     syncMusicButtons(true);
-                    showToast('🎵 Грає фонова музика (1.mp3)');
+                    showToast('🎵 Грає фонова музика ');
                 }).catch(() => {
                     syncMusicButtons(false);
                     showToast('⚠️ Не вдалося відтворити 1.mp3. Перевірте файл у папці з index.html');
