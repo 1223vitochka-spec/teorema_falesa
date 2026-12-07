@@ -407,7 +407,7 @@
             height: 38px;
             border-radius: 12px;
             border: 2px solid rgba(253, 224, 71, 0.85);
-            background: rgba(15, 23, 42, 0.78);
+            background: rgba(15, 23, 42, 0.10);
             color: #fde047;
             font-size: 18px;
             line-height: 1;
@@ -416,12 +416,16 @@
             justify-content: center;
             cursor: pointer;
             backdrop-filter: blur(4px);
-            transition: transform 0.15s ease, background 0.15s ease;
+            transition: transform 0.15s ease, background 0.15s ease, opacity 0.45 ease, border-color 0.15s ease;
         }
 
-        .scene-fs-btn:hover {
-            transform: scale(1.08);
-            background: rgba(88, 28, 135, 0.92);
+        .scene-fs-btn:hover,
+.scene-fs-btn:active {
+    opacity: 1;
+    transform: scale(1.08);
+    background: rgba(88, 28, 135, 0.82);
+    border-color: rgba(253, 224, 71, 0.95);
+    color: #fde047;
         }
 
         .scene-wrapper:fullscreen {
