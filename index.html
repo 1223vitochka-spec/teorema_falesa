@@ -407,29 +407,32 @@
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    border: 2px solid rgba(253, 224, 71, 0.45);
-    background: rgba(15, 23, 42, 0.35);
-    color: rgba(253, 224, 71, 0.85);
+    border: 2px solid rgba(253, 224, 71, 0.75);
+    background: rgba(15, 23, 42, 0.55);
+    color: #fde047;
     font-size: 18px;
     line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    backdrop-filter: blur(3px);
-    opacity: 0.72;
-    transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    opacity: 0.55;
+    transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
 }
 
-.scene-fs-btn:hover,
+@media (hover: hover) {
+    .scene-fs-btn:hover,
+    .scene-wrapper:fullscreen .scene-fs-btn:hover {
+        opacity: 0.95;
+        transform: scale(1.08);
+        background: rgba(88, 28, 135, 0.85);
+    }
+}
+
 .scene-fs-btn:active,
-.scene-wrapper:fullscreen .scene-fs-btn:hover,
 .scene-wrapper:fullscreen .scene-fs-btn:active {
     opacity: 1;
-    transform: scale(1.08);
-    background: rgba(88, 28, 135, 0.82);
-    border-color: rgba(253, 224, 71, 0.95);
-    color: #fde047;
+    transform: scale(0.96);
 }
         .scene-wrapper:fullscreen {
             width: 100vw;
