@@ -445,6 +445,14 @@
             max-height: 100%;
             aspect-ratio: 1024 / 559;
         }
+.scene-wrapper:fullscreen .modal-backdrop.active {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
     </style>
 </head>
 <body>
@@ -565,8 +573,93 @@
                         class="scene-fs-btn">
                         <span id="scene-fs-icon">⛶</span>
                     </button>
-
                 </div>
+
+<!-- ==================== МОДАЛЬНЕ ВІКНО ЗАВДАННЯ ==================== -->
+    <div id="modal-task" class="modal-backdrop">
+        <div class="quest-card quest-card-wide">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="task-badge" class="bg-purple-100 text-purple-800 text-xs sm:text-sm font-black px-3 py-1 rounded-full">
+                    Завдання #1
+                </span>
+                <button type="button" onclick="closeTaskModal()"
+                    class="w-9 h-9 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 font-black flex items-center justify-center transition cursor-pointer shrink-0">
+                    ✕
+                </button>
+            </div>
+
+            <div id="task-diagram" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl p-2 mb-3 flex items-center justify-center"></div>
+
+            <p id="task-question" class="text-slate-800 font-bold text-sm sm:text-base leading-snug mb-4"></p>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="task-answer-input" type="text" placeholder="Введіть відповідь..."
+                    onkeydown="if(event.key==='Enter') submitTaskAnswer()"
+                    class="flex-1 px-4 py-3 rounded-xl border-2 border-purple-300 focus:border-purple-600 focus:outline-none text-slate-900 font-extrabold">
+                <button type="button" onclick="submitTaskAnswer()"
+                    class="btn-coral px-6 py-3 rounded-xl font-extrabold text-base cursor-pointer">
+                    Відповісти ✨
+                </button>
+            </div>
+            <p id="task-feedback" class="text-sm font-extrabold mt-2.5 hidden"></p>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО ПОРТАЛУ (ПЕРЕХІД / ФІНАЛ) ==================== -->
+    <div id="modal-portal" class="modal-backdrop">
+        <div class="quest-card text-center">
+            <button type="button" onclick="closePortalModal()"
+                class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 font-black flex items-center justify-center transition cursor-pointer">
+                ✕
+            </button>
+
+            <div id="portal-icon" class="text-4xl mb-1.5">🛸</div>
+            <h3 id="portal-title" class="text-xl sm:text-2xl font-black text-purple-700 mb-2">
+                Пульт переходу
+            </h3>
+            <p id="portal-desc" class="text-slate-600 text-xs sm:text-sm font-semibold mb-3"></p>
+
+            <div class="mb-3 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                <p id="portal-progress-hint" class="text-xs font-extrabold text-purple-700 mb-2"></p>
+                <div id="portal-letters-preview" class="flex flex-wrap justify-center gap-1 min-h-[30px]"></div>
+            </div>
+
+            <input id="portal-code-input" type="text" placeholder="Введи кодове слово..."
+                onkeydown="if(event.key==='Enter') checkPortalCode()"
+                class="w-full px-4 py-3 rounded-xl border-2 border-purple-300 focus:border-purple-600 focus:outline-none text-center text-slate-900 font-black uppercase mb-3">
+
+            <p id="portal-error" class="text-red-600 text-sm font-extrabold mb-3 hidden"></p>
+
+            <button type="button" onclick="checkPortalCode()"
+                class="btn-coral w-full py-3 rounded-full font-extrabold text-base sm:text-lg cursor-pointer">
+                Підтвердити код 🚀
+            </button>
+        </div>
+
+<div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white border-2 border-yellow-300 px-4 py-2.5 rounded-full font-extrabold text-xs sm:text-base shadow-2xl opacity-0 pointer-events-none z-50 text-center max-w-[92vw]"></div>
+
+    </div>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО ПІДТВЕРДЖЕННЯ ЗАВЕРШЕННЯ ==================== -->
+    <div id="modal-confirm-finish" class="modal-backdrop">
+        <div class="quest-card text-center">
+            <div class="text-4xl mb-2">🏁</div>
+            <h3 class="text-xl sm:text-2xl font-black text-purple-700 mb-2">Завершити квест?</h3>
+            <p class="text-slate-600 text-sm sm:text-base font-semibold mb-5">
+                Ти впевнений, що хочеш завершити місію зараз? Твій поточний результат та час будуть зафіксовані.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button type="button" onclick="closeFinishConfirmModal()"
+                    class="flex-1 py-3 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold cursor-pointer min-h-[46px]">
+                    Продовжити гру
+                </button>
+                <button type="button" onclick="finishQuest(false)"
+                    class="flex-1 py-3 rounded-full btn-coral font-extrabold cursor-pointer">
+                    Так, завершити
+                </button>
+            </div>
+        </div>
+    </div>
             </div>
 
             <aside class="game-sidebar">
@@ -631,88 +724,7 @@
         </div>
     </main>
 
-    <!-- ==================== МОДАЛЬНЕ ВІКНО ЗАВДАННЯ ==================== -->
-    <div id="modal-task" class="modal-backdrop">
-        <div class="quest-card quest-card-wide">
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <span id="task-badge" class="bg-purple-100 text-purple-800 text-xs sm:text-sm font-black px-3 py-1 rounded-full">
-                    Завдання #1
-                </span>
-                <button type="button" onclick="closeTaskModal()"
-                    class="w-9 h-9 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 font-black flex items-center justify-center transition cursor-pointer shrink-0">
-                    ✕
-                </button>
-            </div>
-
-            <div id="task-diagram" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl p-2 mb-3 flex items-center justify-center"></div>
-
-            <p id="task-question" class="text-slate-800 font-bold text-sm sm:text-base leading-snug mb-4"></p>
-
-            <div class="flex flex-col sm:flex-row gap-2.5">
-                <input id="task-answer-input" type="text" placeholder="Введіть відповідь..."
-                    onkeydown="if(event.key==='Enter') submitTaskAnswer()"
-                    class="flex-1 px-4 py-3 rounded-xl border-2 border-purple-300 focus:border-purple-600 focus:outline-none text-slate-900 font-extrabold">
-                <button type="button" onclick="submitTaskAnswer()"
-                    class="btn-coral px-6 py-3 rounded-xl font-extrabold text-base cursor-pointer">
-                    Відповісти ✨
-                </button>
-            </div>
-            <p id="task-feedback" class="text-sm font-extrabold mt-2.5 hidden"></p>
-        </div>
-    </div>
-
-    <!-- ==================== МОДАЛЬНЕ ВІКНО ПОРТАЛУ (ПЕРЕХІД / ФІНАЛ) ==================== -->
-    <div id="modal-portal" class="modal-backdrop">
-        <div class="quest-card text-center">
-            <button type="button" onclick="closePortalModal()"
-                class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 font-black flex items-center justify-center transition cursor-pointer">
-                ✕
-            </button>
-
-            <div id="portal-icon" class="text-4xl mb-1.5">🛸</div>
-            <h3 id="portal-title" class="text-xl sm:text-2xl font-black text-purple-700 mb-2">
-                Пульт переходу
-            </h3>
-            <p id="portal-desc" class="text-slate-600 text-xs sm:text-sm font-semibold mb-3"></p>
-
-            <div class="mb-3 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-                <p id="portal-progress-hint" class="text-xs font-extrabold text-purple-700 mb-2"></p>
-                <div id="portal-letters-preview" class="flex flex-wrap justify-center gap-1 min-h-[30px]"></div>
-            </div>
-
-            <input id="portal-code-input" type="text" placeholder="Введи кодове слово..."
-                onkeydown="if(event.key==='Enter') checkPortalCode()"
-                class="w-full px-4 py-3 rounded-xl border-2 border-purple-300 focus:border-purple-600 focus:outline-none text-center text-slate-900 font-black uppercase mb-3">
-
-            <p id="portal-error" class="text-red-600 text-sm font-extrabold mb-3 hidden"></p>
-
-            <button type="button" onclick="checkPortalCode()"
-                class="btn-coral w-full py-3 rounded-full font-extrabold text-base sm:text-lg cursor-pointer">
-                Підтвердити код 🚀
-            </button>
-        </div>
-    </div>
-
-    <!-- ==================== МОДАЛЬНЕ ВІКНО ПІДТВЕРДЖЕННЯ ЗАВЕРШЕННЯ ==================== -->
-    <div id="modal-confirm-finish" class="modal-backdrop">
-        <div class="quest-card text-center">
-            <div class="text-4xl mb-2">🏁</div>
-            <h3 class="text-xl sm:text-2xl font-black text-purple-700 mb-2">Завершити квест?</h3>
-            <p class="text-slate-600 text-sm sm:text-base font-semibold mb-5">
-                Ти впевнений, що хочеш завершити місію зараз? Твій поточний результат та час будуть зафіксовані.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-2.5">
-                <button type="button" onclick="closeFinishConfirmModal()"
-                    class="flex-1 py-3 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold cursor-pointer min-h-[46px]">
-                    Продовжити гру
-                </button>
-                <button type="button" onclick="finishQuest(false)"
-                    class="flex-1 py-3 rounded-full btn-coral font-extrabold cursor-pointer">
-                    Так, завершити
-                </button>
-            </div>
-        </div>
-    </div>
+    
 
     <!-- ==================== 4. ЕКРАН ЗАВЕРШЕННЯ ==================== -->
     <section id="screen-finish" class="screen-overlay">
@@ -750,7 +762,7 @@
         </div>
     </section>
 
-    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white border-2 border-yellow-300 px-4 py-2.5 rounded-full font-extrabold text-xs sm:text-base shadow-2xl opacity-0 pointer-events-none z-50 text-center max-w-[92vw]"></div>
+    
 
     <script>
         /* ==================== СТАН ГРИ ==================== */
@@ -1732,11 +1744,11 @@ const missPhrases = [
             if (state.level === 1) {
                 iconEl.textContent = '🛸';
                 titleEl.textContent = 'Пульт переходу на 2-й рівень';
-                descEl.textContent = 'Склади слово з літер 1-го рівня та введи його українською мовою, щоб здійснити посадку на планету!';
+                descEl.textContent = 'Склади назву науки з літер 1-го рівня та введи його українською мовою, щоб здійснити посадку на планету!';
             } else if (state.level === 2) {
                 iconEl.textContent = '🚪';
                 titleEl.textContent = 'Шлюз переходу на 3-й рівень';
-                descEl.textContent = 'Склади прізвище видатного давньогрецького вченого з літер 2-го рівня, щоб увійти в каюту корабля!';
+                descEl.textContent = 'Склади прізвище видатного давньогрецького вченого Фалеса з літер 2-го рівня, щоб увійти в каюту корабля!';
             } else {
                 iconEl.textContent = '🚀';
                 titleEl.textContent = 'Космічний шатл повернення додому';
